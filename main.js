@@ -91,8 +91,8 @@
   /* ---------- 카운트업 ---------- */
   function count(b) {
     var to = +b.getAttribute('data-to'), dec = (b.getAttribute('data-to').split('.')[1] || '').length, s = 0; clearTimeout(b._t);
-    b._id = (b._id || 0) + 1; var id = b._id, end = function () { b.textContent = to.toFixed(dec); }; b._t = setTimeout(function () { b._id++; end(); }, 1700);
-    requestAnimationFrame(function f(now) { if (id !== b._id) return; s = s || now; var t = clamp((now - s) / 1200, 0, 1); b.textContent = (to * (1 - Math.pow(1 - t, 4))).toFixed(dec); if (t < 1) requestAnimationFrame(f); else end(); });
+    b._id = (b._id || 0) + 1; var id = b._id, show = function (v) { b.textContent = v.toFixed(dec).replace(/^\d+/, function (n) { return n.replace(/\B(?=(\d{3})+$)/g, ','); }); }, end = function () { show(to); }; b._t = setTimeout(function () { b._id++; end(); }, 1700);
+    requestAnimationFrame(function f(now) { if (id !== b._id) return; s = s || now; var t = clamp((now - s) / 1200, 0, 1); show(to * (1 - Math.pow(1 - t, 4))); if (t < 1) requestAnimationFrame(f); else end(); });
   }
 
   /* ---------- 카드 펼치기 ---------- */
@@ -164,6 +164,38 @@
     var v = this.getAttribute('data-mail'), yes = function () { say('이메일 주소를 복사했습니다.'); }, no = function () { oldCopy(v) ? yes() : say('주소를 길게 눌러 복사해 주세요.'); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(yes, no); else no();
   });
+
+  /* ---------- 방문자 수 (GoatCounter) ----------
+     방문을 한국 날짜별 주소(/day/2026-01-01)로 기록해 '오늘'이 한국 시간 자정에 바뀐다. 못 불러오면 숨긴 채로 둔다. */
+  (function () {
+    var GC = 'https://jihwan93.goatcounter.com/', box = $('.visits'), shown = '', near = false;
+    function day() { return new Date(Date.now() + 324e5).toISOString().slice(0, 10); }
+    if (location.hostname === 'jihwan93.github.io') {
+      window.goatcounter = { path: function () { return '/day/' + day(); } };
+      var s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.v5.js'; s.crossOrigin = 'anonymous';
+      s.integrity = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ'; s.setAttribute('data-goatcounter', GC + 'count');
+      /* 내 방문 제외 주소를 새로고침해도 다시 켜지지 않게 주소 끝을 지운다 */
+      s.onload = function () { if (location.hash === '#toggle-goatcounter') history.replaceState(null, '', location.pathname); };
+      document.body.appendChild(s);
+    }
+    function get(path) {
+      return fetch(GC + 'counter/' + encodeURIComponent(path) + '.json').then(function (r) {
+        if (!r.ok && !(r.status === 404 && path !== 'TOTAL')) throw 0;   /* 기록이 없는 날짜는 404와 함께 0을 준다 */
+        return r.json();
+      }).then(function (j) { var n = String(j.count).replace(/[^\d]/g, ''); if (!n) throw 0; return +n; });
+    }
+    function put(b, n) { b.setAttribute('data-to', n); if (live) count(b); else b.textContent = n.toLocaleString('ko-KR'); }
+    function load() {
+      var d = day(); if (!near || shown === d || !window.fetch) return; shown = d;
+      Promise.all([get('/day/' + d), get('TOTAL')]).then(function (v) {
+        /* 두 값은 서버에 따로 최대 4시간 저장된다. 전체가 더 오래된 값이면 오늘 기록보다 작을 수 없으므로 맞춘다 */
+        put($('#v-day'), v[0]); put($('#v-all'), Math.max(v[0], v[1])); box.classList.add('on');
+      }).catch(function () { box.classList.remove('on'); });
+    }
+    function midnight() { setTimeout(function () { load(); midnight(); }, 864e5 - (Date.now() + 324e5) % 864e5 + 1000); }
+    if (window.IntersectionObserver) new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { near = true; o.disconnect(); load(); } }).observe(box); else { near = true; load(); }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); }); midnight();
+  })();
 
   /* ---------- 시작 ---------- */
   function go() { M.go = true; root.classList.add('go'); if (live) hero.play(!document.hidden); }
