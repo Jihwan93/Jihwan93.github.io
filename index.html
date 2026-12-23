@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>백지환 | 데이터 분석가</title>
+<meta name="description" content="숫자를 행동으로 바꾸는 데이터 분석가 백지환의 포트폴리오. 문제를 데이터로 정의하고, 결과의 기준과 한계까지 검증합니다.">
+<link rel="canonical" href="https://jihwan93.github.io/">
+<meta name="theme-color" content="#07130B">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://jihwan93.github.io/">
+<meta property="og:title" content="백지환 | 데이터 분석가">
+<meta property="og:description" content="숫자를 행동으로 바꾸는 데이터 분석가">
+<meta property="og:image" content="https://jihwan93.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="숫자를 행동으로 바꾸는 데이터 분석가 백지환">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="fonts/jh-sans-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>
+/* 스크립트가 정상 동작할 때만 연출을 켠다. main.js가 4초 안에 준비되지 않으면 정적 화면으로 되돌린다. */
+(function (d) {
+  var c = d.classList, seen = false, still = false;
+  try { seen = localStorage.getItem('visited') === '1'; } catch (e) {}
+  try { still = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (still || !window.IntersectionObserver || !window.requestAnimationFrame) { c.add('still'); }
+  else { c.add('js'); if (!seen && !location.hash) c.add('loading'); }
+  window.__fallback = function () { if (!window.__ready) { c.remove('js', 'loading'); c.add('still'); } };
+  setTimeout(window.__fallback, 4000);
+})(document.documentElement);
+</script>
+</head>
+<body>
+<a class="skip" href="#about">본문으로 건너뛰기</a>
+
+<div class="loader" aria-hidden="true">
+  <p class="loader-num"><span id="load-num">0</span>%</p>
+  <div class="loader-track"><i id="load-bar"></i></div>
+</div>
+
+<main>
+  <section class="hero" id="home">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <h1>
+        <span class="ln"><span>숫자를 행동으로</span></span>
+        <span class="ln"><span>바꾸는</span></span>
+        <span class="brk"></span>
+        <span class="ln"><span>데이터 분석가</span></span>
+        <span class="ln name"><span>백지환</span></span>
+      </h1>
+      <a class="cue" href="#about"><span>스크롤</span><i aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-pin">
+      <h2 class="sr">About</h2>
+      <p class="about-text">문제를 데이터로 정의하고, 결과의 기준과 한계까지 검증합니다.</p>
+      <canvas class="about-canvas" aria-hidden="true"></canvas>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <h2 class="big">Projects</h2>
+    <ol class="stack">
+
+      <li class="slot"><article class="card c-subway">
+        <header>
+          <h3>서울 지하철<br>광고 타겟팅</h3>
+          <button class="more" type="button" aria-expanded="true" aria-controls="d1"><span class="sr">서울 지하철 광고 타겟팅 자세히 보기</span><i aria-hidden="true"></i></button>
+        </header>
+        <div class="mid">
+          <svg class="art" viewBox="0 0 320 200" aria-hidden="true">
+            <g class="draw"><path class="k3" pathLength="1" d="M8 150H92L152 90H312"/><path class="k2" pathLength="1" d="M8 48H70L172 150H312"/><path class="k1" pathLength="1" d="M122 192V132L202 52V8"/></g>
+            <g class="st"><circle cx="8" cy="150" r="7"/><circle cx="58" cy="150" r="7"/><circle cx="152" cy="90" r="7"/><circle cx="232" cy="90" r="7"/><circle cx="288" cy="90" r="7"/><circle cx="8" cy="48" r="7"/><circle cx="70" cy="48" r="7"/><circle cx="172" cy="150" r="7"/><circle cx="238" cy="150" r="7"/><circle cx="312" cy="150" r="7"/><circle cx="122" cy="180" r="7"/><circle cx="202" cy="20" r="7"/></g>
+            <g class="hot"><circle cx="127" cy="116" r="12"/><circle cx="164" cy="90" r="12"/></g>
+          </svg>
+          <dl class="detail" id="d1">
+            <div><dt>문제</dt><dd>시간대별 유동인구를 반영한 광고 역 선정</dd></div>
+            <div><dt>역할</dt><dd>데이터 수집, 역명 전처리, 시간대별 군집화 (5인&nbsp;팀)</dd></div>
+            <div><dt>결과</dt><dd>230개 역 유형화, 광고 후보 93개 역 분류</dd></div>
+          </dl>
+        </div>
+        <ul class="nums">
+          <li><b><span data-to="230">230</span><small>개</small></b><span class="cap">역 유형화</span></li>
+          <li><b><span data-to="93">93</span><small>개</small></b><span class="cap">광고 후보 역</span></li>
+        </ul>
+        <footer><span class="soon">코드 공개 예정</span></footer>
+      </article></li>
+
+      <li class="slot"><article class="card c-hate">
+        <header>
+          <h3>(null)hate<br>SNS 혐오표현 탐지</h3>
+          <button class="more" type="button" aria-expanded="true" aria-controls="d2"><span class="sr">(null)hate SNS 혐오표현 탐지 자세히 보기</span><i aria-hidden="true"></i></button>
+        </header>
+        <div class="mid">
+          <svg class="art" viewBox="0 0 320 200" aria-hidden="true">
+            <rect class="photo" x="12" y="14" width="150" height="172" rx="14"/><circle class="who" cx="87" cy="82" r="28"/><path class="who" d="M36 186c0-36 22-58 51-58s51 22 51 58z"/>
+            <g class="pop p1"><path class="bub" d="M146 26h146a14 14 0 0 1 14 14v36a14 14 0 0 1-14 14H176l-20 18V90h-10a14 14 0 0 1-14-14V40a14 14 0 0 1 14-14z"/><path class="tx" d="M154 50h116M154 68h72"/></g>
+            <g class="pop p2"><path class="bub b2" d="M196 116h100a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-8v18l-20-18h-72a14 14 0 0 1-14-14v-26a14 14 0 0 1 14-14z"/><path class="tx t2" d="M204 143h70"/></g>
+          </svg>
+          <dl class="detail" id="d2">
+            <div><dt>문제</dt><dd>이미지와 함께 봐야 알 수 있는 혐오표현 탐지</dd></div>
+            <div><dt>역할</dt><dd>팀장, 3차 필터 설계 (5인&nbsp;팀)</dd></div>
+            <div><dt>결과</dt><dd>Weighted F1 0.873 (n=110, 3차 필터 단독), K-디지털 트레이닝 실무프로젝트 발표회 대상</dd></div>
+          </dl>
+        </div>
+        <ul class="nums one">
+          <li><b><span data-to="0.873">0.873</span></b><span class="cap">Weighted F1<br>n=110, 3차 필터 단독</span></li>
+        </ul>
+        <footer><a class="btn" href="https://public.tableau.com/app/profile/.40993409/viz/3n110/1" target="_blank" rel="noopener">성능 검증 대시보드</a><span class="soon">코드 공개 예정</span></footer>
+      </article></li>
+
+      <li class="slot"><article class="card c-db">
+        <header>
+          <h3>공공 대여<br>서비스 DB</h3>
+          <button class="more" type="button" aria-expanded="true" aria-controls="d3"><span class="sr">공공 대여 서비스 DB 자세히 보기</span><i aria-hidden="true"></i></button>
+        </header>
+        <div class="mid">
+          <svg class="art" viewBox="0 0 320 200" aria-hidden="true">
+            <g class="draw"><path pathLength="1" d="M108 48H212"/><path pathLength="1" d="M60 84V152H116"/><path pathLength="1" d="M204 152H262V84"/></g>
+            <g class="tb"><g class="pop p1"><rect x="12" y="12" width="96" height="72" rx="10"/><path d="M12 36H108M26 52H78M26 66H64"/></g><g class="pop p2"><rect x="212" y="12" width="96" height="72" rx="10"/><path d="M212 36H308M226 52H282M226 66H262"/></g><g class="pop p3 key"><rect x="112" y="116" width="96" height="72" rx="10"/><path d="M112 140H208M126 156H182M126 170H158"/></g></g>
+          </svg>
+          <dl class="detail" id="d3">
+            <div><dt>문제</dt><dd>생애주기별 대여 서비스 데이터 통합</dd></div>
+            <div><dt>역할</dt><dd>팀장, ERD·쿼리 설계 참여 (5인&nbsp;팀)</dd></div>
+            <div><dt>결과</dt><dd>테이블 37개, 컬럼 160개, 쿼리 57개</dd></div>
+          </dl>
+        </div>
+        <ul class="nums three">
+          <li><b><span data-to="37">37</span></b><span class="cap">테이블</span></li>
+          <li><b><span data-to="160">160</span></b><span class="cap">컬럼</span></li>
+          <li><b><span data-to="57">57</span></b><span class="cap">쿼리</span></li>
+        </ul>
+        <footer><span class="soon">코드 공개 예정</span></footer>
+      </article></li>
+    </ol>
+  </section>
+
+  <section class="skills" id="skills">
+    <h2 class="big">Skills</h2>
+    <div class="bands">
+      <div class="band lime"><ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>Scikit-learn</li><li>Oracle SQL</li></ul></div>
+      <div class="band ink rev"><ul><li>erwin</li><li>Tableau</li><li>Matplotlib</li><li>Seaborn</li><li>Folium</li></ul></div>
+    </div>
+  </section>
+
+  <section class="certs" id="certs">
+    <h2 class="big">Certifications</h2>
+    <ul class="cert-list"><li><span>빅데이터분석기사</span></li><li><span>정보처리기사</span></li><li><span>SQLD</span></li><li><span>ADsP</span></li></ul>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="sr">Contact</h2>
+    <svg class="meet" viewBox="0 0 360 120" aria-hidden="true"><path class="l1" pathLength="1" d="M-900 20H92L132 60H180"/><path class="l2" pathLength="1" d="M1260 100H268L228 60H180"/><circle cx="180" cy="60" r="11"/></svg>
+    <p class="contact-big">함께 답을<br>찾고 싶습니다.</p>
+    <div class="acts">
+      <button class="mail" type="button" data-mail="bjh9935@naver.com"><span class="mail-ad">bjh9935@naver.com</span><span class="mail-do" aria-hidden="true">복사</span></button>
+      <a class="act fill" href="mailto:bjh9935@naver.com">메일 보내기</a>
+      <a class="act" href="https://github.com/Jihwan93" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="toast" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<nav class="dock" aria-label="페이지 메뉴">
+  <i class="dock-on" aria-hidden="true"></i>
+  <a href="#home">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a>
+</nav>
+<script src="main.js" defer onerror="window.__fallback()"></script>
+</body>
+</html>
