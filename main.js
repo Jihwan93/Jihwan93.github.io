@@ -205,19 +205,22 @@
       s.onload = function () { if (location.hash === '#toggle-goatcounter') history.replaceState(null, '', location.pathname); };
       document.body.appendChild(s);
     }
-    function get(path) {
-      return fetch(GC + 'counter/' + encodeURIComponent(path) + '.json').then(function (r) {
+    /* GoatCounter는 같은 주소의 응답을 몇 시간씩 저장한다. 10분마다 시작 날짜를 하루씩 바꿔 새 값을 받고, 같은 10분 안에서는 같은 주소를 쓴다.
+       시작 날짜는 모두 첫 방문(2026-12-23)보다 앞이라 합계에서 빠지는 방문이 없고, 같은 날짜는 30일 뒤에야 다시 쓴다. */
+    function slot() { return Math.floor(Date.now() / 6e5); }
+    function since(n) { return new Date(Date.UTC(2026, 11, 21) - n % 4320 * 864e5).toISOString().slice(0, 10); }
+    function get(path, from) {
+      return fetch(GC + 'counter/' + encodeURIComponent(path) + '.json?start=' + from).then(function (r) {
         if (!r.ok && !(r.status === 404 && path !== 'TOTAL')) throw 0;   /* 기록이 없는 날짜는 404와 함께 0을 준다 */
         return r.json();
       }).then(function (j) { var n = String(j.count).replace(/[^\d]/g, ''); if (!n) throw 0; return +n; });
     }
-    function put(b, n) { b.setAttribute('data-to', n); if (live) count(b); else b.textContent = n.toLocaleString('ko-KR'); }
+    function put(b, n) { if (b.textContent !== '-' && +b.getAttribute('data-to') === n) return; b.setAttribute('data-to', n); if (live) count(b); else b.textContent = n.toLocaleString('ko-KR'); }
     function load() {
-      var d = day(); if (shown === d || !window.fetch) return; shown = d;
-      Promise.all([get('/day/' + d), get('TOTAL')]).then(function (v) {
-        /* 두 값은 서버에 따로 최대 4시간 저장된다. 전체가 더 오래된 값이면 오늘 기록보다 작을 수 없으므로 맞춘다 */
+      var d = day(), n = slot(), key = d + n, from = since(n); if (shown === key || !window.fetch) return; shown = key;
+      Promise.all([get('/day/' + d, from), get('TOTAL', from)]).then(function (v) {
         (function wait() { if (!M.go) return setTimeout(wait, 60);   /* 로딩 화면이 걷힌 뒤 카운트업 */
-          put($('#v-day'), v[0]); put($('#v-all'), Math.max(v[0], v[1])); })();
+          put($('#v-day'), v[0]); put($('#v-all'), v[1]); })();
       }).catch(function () { shown = ''; [$('#v-day'), $('#v-all')].forEach(function (b) { clearTimeout(b._t); b._id = (b._id || 0) + 1; b.textContent = '-'; }); });
     }
     function midnight() { setTimeout(function () { load(); midnight(); }, 864e5 - (Date.now() + 324e5) % 864e5 + 1000); }
