@@ -27,6 +27,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .hero{position:relative;height:var(--vh);min-height:520px;background:var(--ink);color:var(--paper);overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(174,213,129,.07) 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,rgba(174,213,129,.07) 1px,transparent 1px) 0 0/40px 100%}
 .hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+/* 방문자 수 */
+.visits{position:absolute;z-index:2;top:calc(12px + var(--sat));left:var(--pad);padding:0 14px;border-radius:16px;background:rgba(7,19,11,.72);box-shadow:inset 0 0 0 1px rgba(174,213,129,.28);font-size:14px;line-height:32px;white-space:nowrap}
+.visits b{color:var(--neon);font-variant-numeric:tabular-nums}
 .hero-text{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--dock) + 18px)}
 .hero h1{font-size:clamp(40px,12.8vw,60px);line-height:1.14;letter-spacing:-.025em}
 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}.ln>span{display:block}
@@ -141,10 +144,6 @@ html:not(.js) .more{display:none}
 .act{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:20px;border:2px solid rgba(246,250,242,.35)}
 .fill{background:var(--neon);border-color:var(--neon);color:var(--ink);font-weight:800}
 .toast{min-height:26px;margin-top:12px;font-size:15px;color:var(--lime)}
-/* 방문자 수: 숫자를 받아온 뒤에만 보인다 */
-.visits{min-height:20px;margin-top:4px;font-size:14px;line-height:20px;color:rgba(246,250,242,.72);visibility:hidden;opacity:0;transition:opacity .5s}.visits.on{visibility:visible;opacity:1}
-.visits b{color:var(--lime);font-variant-numeric:tabular-nums}
-
 /* 하단 메뉴 */
 .dock{position:fixed;z-index:50;left:50%;bottom:calc(10px + var(--sab));transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,76px);padding:4px;border-radius:26px;background:#07130B;box-shadow:0 0 0 1px rgba(174,213,129,.3);color:var(--paper);font-size:14px}
 .dock a{display:flex;align-items:center;justify-content:center;height:44px;position:relative;border-radius:22px;transition:color .25s}

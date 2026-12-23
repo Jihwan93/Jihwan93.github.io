@@ -21,7 +21,7 @@
     var HOLD = [900, 1100, 1900, 2600], MOVE = 1500, TOTAL = HOLD.reduce(function (a, b) { return a + b + MOVE; }, 0);
     function build() {
       S = fit(cv); var R = rng(20), w = S.w, big = w >= 760, pad = big ? Math.max(40, w * .06) : 22;
-      var top = big ? 70 : 34, bot = h1.offsetTop + h1.parentNode.offsetTop - (big ? 46 : 26), H = Math.max(120, bot - top), W = w - pad * 2;
+      var pill = $('.visits'), top = Math.max(big ? 70 : 34, pill.offsetTop + pill.offsetHeight + 16), /* 방문자 수 아래에서 시작 */ bot = h1.offsetTop + h1.parentNode.offsetTop - (big ? 46 : 26), H = Math.max(48, bot - top), W = w - pad * 2;
       var cols = big ? 14 : 8, thick = big ? 4 : 3, gap = Math.min(big ? 15 : 10.5, W / cols / (thick + 1)), maxRow = Math.max(6, Math.floor(H * .92 / gap));
       var shape = [.3, .46, .38, .6, .5, .74, .64, 1, .42, .56, .35, .7, .82, .95]; if (big) shape = [.24, .36, .3, .48, .4, .58, .5, .44, .66, .56, .78, .7, .88, 1];
       P = []; B = []; var pitch = W / cols, base = top + H;
@@ -40,7 +40,7 @@
       var C = [[.17, .3, LIME], [.45, .72, GREEN], [.6, .2, '#F6FAF2'], [.85, .62, LIME]], n = P.length, order = P.map(function (_, i) { return i; }).sort(function () { return R() - .5; });
       order.forEach(function (id, j) {
         var q = P[id], c = C[j % 4], a = R() * 6.283, d = Math.sqrt(-2 * Math.log(1 - R() * .97)) * Math.min(W * .062, H * .11);
-        q.sx = R() * w; q.sy = R() * S.h; q.cx = clamp(pad + W * c[0] + Math.cos(a) * d, 6, w - 6); q.cy = top + H * c[1] + Math.sin(a) * d; q.cc = c[2];
+        q.sx = R() * w; q.sy = top + R() * (S.h - top); q.cx = clamp(pad + W * c[0] + Math.cos(a) * d, 6, w - 6); q.cy = Math.max(top, top + H * c[1] + Math.sin(a) * d); q.cc = c[2];
         var l = L[j % 3], f = (Math.floor(j / 3) + .5) / Math.ceil(n / 3) * l.len, s = 1; while (s < l.s.length - 1 && l.s[s] < f) s++;
         var g = (f - l.s[s - 1]) / (l.s[s] - l.s[s - 1]); q.lx = l.p[s - 1][0] + (l.p[s][0] - l.p[s - 1][0]) * g; q.ly = l.p[s - 1][1] + (l.p[s][1] - l.p[s - 1][1]) * g; q.lc = l.c;
         q.dl = R() * .45; q.ph = R() * 6.283;
@@ -166,9 +166,9 @@
   });
 
   /* ---------- 방문자 수 (GoatCounter) ----------
-     방문을 한국 날짜별 주소(/day/2026-01-01)로 기록해 '오늘'이 한국 시간 자정에 바뀐다. 못 불러오면 숨긴 채로 둔다. */
+     방문을 한국 날짜별 주소(/day/2026-01-01)로 기록해 '오늘'이 한국 시간 자정에 바뀐다. 못 불러오면 '-'로 둔다. */
   (function () {
-    var GC = 'https://jihwan93.goatcounter.com/', box = $('.visits'), shown = '', near = false;
+    var GC = 'https://jihwan93.goatcounter.com/', shown = '';
     function day() { return new Date(Date.now() + 324e5).toISOString().slice(0, 10); }
     if (location.hostname === 'jihwan93.github.io') {
       window.goatcounter = { path: function () { return '/day/' + day(); } };
@@ -186,14 +186,15 @@
     }
     function put(b, n) { b.setAttribute('data-to', n); if (live) count(b); else b.textContent = n.toLocaleString('ko-KR'); }
     function load() {
-      var d = day(); if (!near || shown === d || !window.fetch) return; shown = d;
+      var d = day(); if (shown === d || !window.fetch) return; shown = d;
       Promise.all([get('/day/' + d), get('TOTAL')]).then(function (v) {
         /* 두 값은 서버에 따로 최대 4시간 저장된다. 전체가 더 오래된 값이면 오늘 기록보다 작을 수 없으므로 맞춘다 */
-        put($('#v-day'), v[0]); put($('#v-all'), Math.max(v[0], v[1])); box.classList.add('on');
-      }).catch(function () { box.classList.remove('on'); });
+        (function wait() { if (!M.go) return setTimeout(wait, 60);   /* 로딩 화면이 걷힌 뒤 카운트업 */
+          put($('#v-day'), v[0]); put($('#v-all'), Math.max(v[0], v[1])); })();
+      }).catch(function () { shown = ''; [$('#v-day'), $('#v-all')].forEach(function (b) { clearTimeout(b._t); b._id = (b._id || 0) + 1; b.textContent = '-'; }); });
     }
     function midnight() { setTimeout(function () { load(); midnight(); }, 864e5 - (Date.now() + 324e5) % 864e5 + 1000); }
-    if (window.IntersectionObserver) new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { near = true; o.disconnect(); load(); } }).observe(box); else { near = true; load(); }
+    load();
     document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); }); midnight();
   })();
 
