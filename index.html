@@ -7,6 +7,15 @@
 <meta name="description" content="숫자를 행동으로 바꾸는 데이터 분석가 백지환의 포트폴리오. 문제를 데이터로 정의하고, 결과의 기준과 한계까지 검증합니다.">
 <link rel="canonical" href="https://jihwan93.github.io/">
 <meta name="theme-color" content="#07130B">
+<meta name="color-scheme" content="dark">
+<script>
+/* 저장된 화면 모드를 그리기 전에 적용해 번쩍임을 막는다. 처음 방문하면 다크 모드. */
+(function (d) {
+  var t = 'dark'; try { if (localStorage.getItem('theme') === 'light') t = 'light'; } catch (e) {}
+  d.setAttribute('data-theme', t);
+  if (t === 'light') { document.querySelector('meta[name="theme-color"]').content = '#F6FAF2'; document.querySelector('meta[name="color-scheme"]').content = 'only light'; }
+})(document.documentElement);
+</script>
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -43,6 +52,11 @@
   <p class="loader-num"><span id="load-num">0</span>%</p>
   <div class="loader-track"><i id="load-bar"></i></div>
 </div>
+
+<button class="theme" type="button" aria-label="라이트 모드로 전환" hidden>
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.2v2.6M12 19.2v2.6M2.2 12h2.6M19.2 12h2.6M5.07 5.07l1.84 1.84M17.09 17.09l1.84 1.84M5.07 18.93l1.84-1.84M17.09 6.91l1.84-1.84"/></svg>
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 14.6A8.8 8.8 0 0 1 9.4 3.6a8.8 8.8 0 1 0 11 11z"/></svg>
+</button>
 
 <main>
   <section class="hero" id="home">
