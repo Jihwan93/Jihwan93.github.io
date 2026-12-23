@@ -97,11 +97,11 @@
 
   /* ---------- 카드 펼치기 ---------- */
   var slots = $$('.slot'), cards = $$('.card');
-  if (live) cards.forEach(function (card) {
+  if (live) cards.forEach(function (card, i) {
     var btn = $('.more', card); btn.setAttribute('aria-expanded', 'false');
     card.addEventListener('click', function (e) {
       if (e.target.closest('a')) return; var sel = window.getSelection && String(window.getSelection()); if (sel && !e.target.closest('button')) return;
-      var o = card.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); if (o) $$('[data-to]', card).forEach(count);
+      var o = card.classList.toggle('open'); btn.setAttribute('aria-expanded', String(o)); if (o) { $$('[data-to]', card).forEach(count); bring(i); }
     });
   });
 
@@ -120,9 +120,18 @@
   function pageTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
   function measure() {
     M.vh = window.innerHeight; M.sec = secs.map(pageTop); M.about = [M.sec[1], about.offsetHeight - $('.about-pin').offsetHeight];
-    if (live) { var base = parseFloat(getComputedStyle(cards[0].parentNode).paddingBottom) || 0, dockTop = dock.getBoundingClientRect().top;
-      /* 카드가 화면보다 길면 아래쪽까지 보인 뒤 고정되도록 위치를 조정한다 */
-      slots.forEach(function (s, i) { s.style.top = ''; var css = parseFloat(getComputedStyle(s).top) || 12, h = cards[i].offsetHeight; s.style.top = Math.min(css, dockTop - 12 - h) + 'px'; s._h = s.offsetHeight; }); }
+    if (live) {
+      /* 주소창이 접혀도 흔들리지 않도록 첫 화면 높이(svh)를 기준으로 카드 고정 위치와 간격을 정한다 */
+      var H = $('.hero').offsetHeight, end = H - (M.vh - dock.getBoundingClientRect().top) - 12, tall = Math.max.apply(null, cards.map(function (c) { return c.offsetHeight; }));
+      var base = Math.max(12, (end - 10 * (slots.length - 1) - tall) / 2 + 6);
+      if (base < $('.work .big').offsetHeight + 28) base = Math.min(base, 14); /* 제목이 반쯤 잘려 보이지 않게 */
+      slots.forEach(function (s, i) { var h = cards[i].offsetHeight, top = Math.round(Math.min(base + 10 * i, end - h)); s._t = top; s.style.top = top + 'px'; s.style.paddingBottom = Math.max(26, H - top - h) + 'px'; s._h = s.offsetHeight; });
+    }
+  }
+  /* 펼친 카드를 화면에 고정되는 위치로 옮겨 제목부터 숫자까지 메뉴 위에 보이게 한다 */
+  function bring(i) {
+    var y = pageTop($('.stack')) - slots[i]._t; for (var j = 0; j < i; j++) y += slots[j]._h;
+    if (Math.abs(y - window.pageYOffset) > 3) window.scrollTo({ top: y, behavior: 'smooth' });
   }
   function frame() {
     busy = false; var y = window.pageYOffset, i, k = 0;
